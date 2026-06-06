@@ -1,0 +1,150 @@
+\doxysection{Siem\+Engine Class Reference}
+\hypertarget{class_siem_engine}{}\label{class_siem_engine}\index{SiemEngine@{SiemEngine}}
+
+
+Класс анализатора сетевых угроз (SIEM).  
+
+
+
+
+{\ttfamily \+\#include $<$siem.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_siem_engine_aa1bbc91d06dbb2bc5fbdff8616a4575a}{load\+Logs}} (const std::\+string \&file\+Path)
+\begin{DoxyCompactList}\small\item\em Загружает и парсит лог-\/файл. \end{DoxyCompactList}\item 
+std::\+vector$<$ std::\+string $>$ \doxymbox{\hyperlink{class_siem_engine_ace806db691c9dccd730d86f245e3d6d6}{detect\+Ddos}} (size\+\_\+t threshold) const
+\begin{DoxyCompactList}\small\item\em Обнаружение DDo\+S-\/атак по превышению лимита запросов. \end{DoxyCompactList}\item 
+std::\+vector$<$ std::\+string $>$ \doxymbox{\hyperlink{class_siem_engine_a6f6f619c3db22242e573eeb455726e08}{detect\+Brute\+Force}} (size\+\_\+t threshold) const
+\begin{DoxyCompactList}\small\item\em Обнаружение Brute-\/\+Force атак по статусу FAILED. \end{DoxyCompactList}\item 
+std::\+vector$<$ std::\+string $>$ \doxymbox{\hyperlink{class_siem_engine_a83c39b0a3f10bf5249197ad6e40137fc}{detect\+Port\+Scanning}} (size\+\_\+t min\+Ports\+Unique) const
+\begin{DoxyCompactList}\small\item\em Обнаружение сканирования портов. \end{DoxyCompactList}\item 
+std::\+vector$<$ std::\+string $>$ \doxymbox{\hyperlink{class_siem_engine_a4323776f6ce142cc570d88bd7f818185}{detect\+Suspicious\+Port\+Access}} (int critical\+Port) const
+\begin{DoxyCompactList}\small\item\em Обнаружение обращений к запрещенным портам (Honeypot). \end{DoxyCompactList}\item 
+\Hypertarget{class_siem_engine_a15d950d9b65492afde5033e91ccf6faa}\label{class_siem_engine_a15d950d9b65492afde5033e91ccf6faa} 
+void {\bfseries clear\+Logs} () noexcept
+\begin{DoxyCompactList}\small\item\em Очистка данных в оперативной памяти. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_siem_engine_a0793fbbb9ea7a3b5aa6636eec1f27a9a}{add\+Log\+Entry}} (const \doxymbox{\hyperlink{struct_log_entry}{Log\+Entry}} \&entry)
+\begin{DoxyCompactList}\small\item\em Ручное добавление записи (преимущественно для тестов). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Класс анализатора сетевых угроз (SIEM). 
+
+\label{doc-func-members}
+\Hypertarget{class_siem_engine_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_siem_engine_a0793fbbb9ea7a3b5aa6636eec1f27a9a}\index{SiemEngine@{SiemEngine}!addLogEntry@{addLogEntry}}
+\index{addLogEntry@{addLogEntry}!SiemEngine@{SiemEngine}}
+\doxysubsubsection{\texorpdfstring{addLogEntry()}{addLogEntry()}}
+{\footnotesize\ttfamily \label{class_siem_engine_a0793fbbb9ea7a3b5aa6636eec1f27a9a} 
+void Siem\+Engine::\+add\+Log\+Entry (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{struct_log_entry}{Log\+Entry}} \&}]{entry}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Ручное добавление записи (преимущественно для тестов). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entry} & Объект записи лога. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_siem_engine_a6f6f619c3db22242e573eeb455726e08}\index{SiemEngine@{SiemEngine}!detectBruteForce@{detectBruteForce}}
+\index{detectBruteForce@{detectBruteForce}!SiemEngine@{SiemEngine}}
+\doxysubsubsection{\texorpdfstring{detectBruteForce()}{detectBruteForce()}}
+{\footnotesize\ttfamily \label{class_siem_engine_a6f6f619c3db22242e573eeb455726e08} 
+std::\+vector$<$ std::\+string $>$ Siem\+Engine::\+detect\+Brute\+Force (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{threshold}{}\end{DoxyParamCaption}) const}
+
+
+
+Обнаружение Brute-\/\+Force атак по статусу FAILED. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em threshold} & Порог неудачных попыток аутентификации. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Вектор IP-\/адресов нарушителей. 
+\end{DoxyReturn}
+\Hypertarget{class_siem_engine_ace806db691c9dccd730d86f245e3d6d6}\index{SiemEngine@{SiemEngine}!detectDdos@{detectDdos}}
+\index{detectDdos@{detectDdos}!SiemEngine@{SiemEngine}}
+\doxysubsubsection{\texorpdfstring{detectDdos()}{detectDdos()}}
+{\footnotesize\ttfamily \label{class_siem_engine_ace806db691c9dccd730d86f245e3d6d6} 
+std::\+vector$<$ std::\+string $>$ Siem\+Engine::\+detect\+Ddos (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{threshold}{}\end{DoxyParamCaption}) const}
+
+
+
+Обнаружение DDo\+S-\/атак по превышению лимита запросов. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em threshold} & Максимальное количество запросов с одного IP. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Вектор IP-\/адресов нарушителей. 
+\end{DoxyReturn}
+\Hypertarget{class_siem_engine_a83c39b0a3f10bf5249197ad6e40137fc}\index{SiemEngine@{SiemEngine}!detectPortScanning@{detectPortScanning}}
+\index{detectPortScanning@{detectPortScanning}!SiemEngine@{SiemEngine}}
+\doxysubsubsection{\texorpdfstring{detectPortScanning()}{detectPortScanning()}}
+{\footnotesize\ttfamily \label{class_siem_engine_a83c39b0a3f10bf5249197ad6e40137fc} 
+std::\+vector$<$ std::\+string $>$ Siem\+Engine::\+detect\+Port\+Scanning (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{min\+Ports\+Unique}{}\end{DoxyParamCaption}) const}
+
+
+
+Обнаружение сканирования портов. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em min\+Ports\+Unique} & Минимальное количество уникальных портов для фиксации. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Вектор IP-\/адресов сканеров. 
+\end{DoxyReturn}
+\Hypertarget{class_siem_engine_a4323776f6ce142cc570d88bd7f818185}\index{SiemEngine@{SiemEngine}!detectSuspiciousPortAccess@{detectSuspiciousPortAccess}}
+\index{detectSuspiciousPortAccess@{detectSuspiciousPortAccess}!SiemEngine@{SiemEngine}}
+\doxysubsubsection{\texorpdfstring{detectSuspiciousPortAccess()}{detectSuspiciousPortAccess()}}
+{\footnotesize\ttfamily \label{class_siem_engine_a4323776f6ce142cc570d88bd7f818185} 
+std::\+vector$<$ std::\+string $>$ Siem\+Engine::\+detect\+Suspicious\+Port\+Access (\begin{DoxyParamCaption}\item[{int}]{critical\+Port}{}\end{DoxyParamCaption}) const}
+
+
+
+Обнаружение обращений к запрещенным портам (Honeypot). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em critical\+Port} & Номер отслеживаемого порта. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Вектор IP-\/адресов нарушителей. 
+\end{DoxyReturn}
+\Hypertarget{class_siem_engine_aa1bbc91d06dbb2bc5fbdff8616a4575a}\index{SiemEngine@{SiemEngine}!loadLogs@{loadLogs}}
+\index{loadLogs@{loadLogs}!SiemEngine@{SiemEngine}}
+\doxysubsubsection{\texorpdfstring{loadLogs()}{loadLogs()}}
+{\footnotesize\ttfamily \label{class_siem_engine_aa1bbc91d06dbb2bc5fbdff8616a4575a} 
+void Siem\+Engine::\+load\+Logs (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{file\+Path}{}\end{DoxyParamCaption})}
+
+
+
+Загружает и парсит лог-\/файл. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em file\+Path} & Путь к файлу логов (только относительный). \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{class_siem_exception}{Siem\+Exception}} & При неверном пути, отсутствии файла или ошибках формата. \\
+\hline
+\end{DoxyExceptions}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+src/\+siem.\+hpp\item 
+src/\+siem.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,46 @@
+\doxysection{siem.\+hpp}
+\hypertarget{siem_8hpp_source}{}\label{siem_8hpp_source}\index{src/siem.hpp@{src/siem.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SIEM\_HPP}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SIEM\_HPP}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }SiemException\ :\ \textcolor{keyword}{public}\ std::runtime\_error\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{explicit}\ SiemException(\textcolor{keyword}{const}\ std::string\&\ message)\ :\ std::runtime\_error(message)\ \{\}}
+\DoxyCodeLine{00014\ \};}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_log_entry}{LogEntry}}\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ std::string\ timestamp;}
+\DoxyCodeLine{00021\ \ \ \ \ std::string\ ip;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ port;}
+\DoxyCodeLine{00023\ \ \ \ \ std::string\ status;}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_siem_engine}{SiemEngine}}\ \{}
+\DoxyCodeLine{00030\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00031\ \ \ \ \ std::vector<LogEntry>\ logs;}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_siem_engine_aa1bbc91d06dbb2bc5fbdff8616a4575a}{loadLogs}}(\textcolor{keyword}{const}\ std::string\&\ filePath);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00046\ \ \ \ \ std::vector<std::string>\ \doxymbox{\hyperlink{class_siem_engine_ace806db691c9dccd730d86f245e3d6d6}{detectDdos}}(\textcolor{keywordtype}{size\_t}\ threshold)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00053\ \ \ \ \ std::vector<std::string>\ \doxymbox{\hyperlink{class_siem_engine_a6f6f619c3db22242e573eeb455726e08}{detectBruteForce}}(\textcolor{keywordtype}{size\_t}\ threshold)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00060\ \ \ \ \ std::vector<std::string>\ \doxymbox{\hyperlink{class_siem_engine_a83c39b0a3f10bf5249197ad6e40137fc}{detectPortScanning}}(\textcolor{keywordtype}{size\_t}\ minPortsUnique)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00067\ \ \ \ \ std::vector<std::string>\ \doxymbox{\hyperlink{class_siem_engine_a4323776f6ce142cc570d88bd7f818185}{detectSuspiciousPortAccess}}(\textcolor{keywordtype}{int}\ criticalPort)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_siem_engine_a15d950d9b65492afde5033e91ccf6faa}{clearLogs}}()\ noexcept\ \{\ logs.clear();\ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_siem_engine_a0793fbbb9ea7a3b5aa6636eec1f27a9a}{addLogEntry}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_log_entry}{LogEntry}}\&\ entry)\ \{\ logs.push\_back(entry);\ \}}
+\DoxyCodeLine{00079\ \};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SIEM\_HPP}}
+
+\end{DoxyCode}
